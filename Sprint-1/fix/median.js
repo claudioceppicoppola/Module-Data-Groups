@@ -6,9 +6,18 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
-  const middleIndex = Math.floor(list.length / 2);
-  const median = list.splice(middleIndex, 1)[0];
-  return median;
+  let median = 0;
+
+  if (list.length % 2 !== 0) {
+    const middleIndex = Math.floor(list.length / 2);
+    median = list.splice(middleIndex, 1)[0];
+  }
+  else {
+    const middleIndex = Math.floor(list.length / 2);
+    const sumItems = list.splice(middleIndex - 1, 2);
+    median = (sumItems[0] + sumItems [1]) / 2;
+  }
+return median;
 }
 
 module.exports = calculateMedian;
