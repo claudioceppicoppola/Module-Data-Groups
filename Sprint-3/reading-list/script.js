@@ -21,3 +21,34 @@ const books = [
   },
 ];
 
+const createBookItem = (book) => {
+  const listItem = document.createElement("li");
+  const infoElement = document.createElement("p");
+  const coverImage = document.createElement("img");
+
+  infoElement.textContent = `${book.title} by ${book.author}`;
+  coverImage.src = book.bookCoverImage;
+  listItem.style.backgroundColor = book.alreadyRead ? "green" : "red";
+
+  listItem.appendChild(infoElement);
+  listItem.appendChild(coverImage);
+
+  return listItem;
+};
+
+const readingList = (bookCollection) => {
+  const listContainer = document.getElementById("reading-list");
+
+  if (!listContainer || !Array.isArray(bookCollection)) {
+    return;
+  }
+
+  bookCollection.forEach((book) => {
+    const item = createBookItem(book);
+    listContainer.appendChild(item);
+  });
+};
+
+readingList(books);
+
+
