@@ -1,3 +1,26 @@
+const displayRandomQuote = () => {
+  const quoteElement = document.getElementById("quote");
+  const authorElement = document.getElementById("author");
+  const selectedQuote = pickFromArray(quotes);
+
+  if (quoteElement && authorElement && selectedQuote) {
+    quoteElement.textContent = selectedQuote.quote;
+    authorElement.textContent = selectedQuote.author;
+  }
+};
+
+const initQuoteGenerator = () => {
+  const newQuoteButton = document.getElementById("new-quote");
+
+  displayRandomQuote();
+
+  if (newQuoteButton) {
+    newQuoteButton.addEventListener("click", displayRandomQuote);
+  }
+};
+
+window.addEventListener("DOMContentLoaded", initQuoteGenerator);
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
